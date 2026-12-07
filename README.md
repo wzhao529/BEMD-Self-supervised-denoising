@@ -2,6 +2,8 @@
 
 Bidimensional Empirical Mode Decomposition-based Noise Aware Progressive Denoise Network for Unknown Industrial CT Image
 
+Code is intended solely for academic purposes and should not be used for commercial deployment. All copyrights are protected by patents.
+
 ---
 
 ## Repository Structure
