@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "BAND"
+version = "1.0.0"
+description = "Self-supervised denoising of ordered CT slices"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["dependencies"]
+
+[project.scripts]
+band = "band.cli:main"
+
+[tool.setuptools]
+packages = ["band"]
+
+[tool.setuptools.data-files]
+"share/band" = ["config.yaml"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}

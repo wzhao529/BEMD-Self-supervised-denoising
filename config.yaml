@@ -1,0 +1,127 @@
+seed: 2026
+device: cuda
+deterministic: false
+cpu_threads: 2
+
+# Resolve relative paths from the directory that contains this file.
+paths:
+  train:
+    input: data/volume
+    output: runs/train
+    init_model: null
+  test:
+    input: data/test_volume
+    output: runs/test
+    model: runs/train/stage2_3d/models/BAND.pth
+
+data:
+  crop_size: 96
+  batch_size: 16
+  workers: 8
+  repeat: 4
+  context_slices: 1
+  augmentation_probability: 0.5
+calibration:
+  mode: single
+  max_images: 512
+  standalone_max_images: 96
+synthesis:
+  noise_gain: 1.025
+  empirical_fraction: 0.25
+  low_frequency_fraction: 0.01
+  low_frequency_sigma: 4.0
+  carrier_clip: 4.0
+  latent_window_size: 5
+  latent_variance_gain: 1.05
+
+# When calling the synthesizer directly, use calibration recommendations for omitted settings.
+library_synthesis:
+  noise_gain: auto
+  empirical_fraction: auto
+  low_frequency_fraction: auto
+  low_frequency_sigma: 4.0
+  carrier_clip: 4.0
+  latent_window_size: 5
+  latent_variance_gain: auto
+model:
+  num_feat: 64
+  num_group: 2
+  num_block: 4
+  squeeze_factor: 16
+  res_scale: 1.0
+  image_range: 255.0
+  image_mean: 0.5
+
+# Defaults for omitted arguments in direct calls to a model constructor.
+library_model:
+  num_in_ch: 1
+  num_feat: 64
+  num_group: 1
+  num_block: 2
+  squeeze_factor: 16
+  res_scale: 1.0
+  image_range: 255.0
+  image_mean: 0.5
+
+volume:
+  crop_size: 96
+  core_depth: 3
+  z_halo: 1
+  z_kernel: 3
+  batch_size: 2
+  workers: 8
+  repeat: 4
+  augmentation_probability: 0.5
+  inference_chunk_depth: 1
+train:
+  objective: corrected_pairs
+  warmup_iterations: 1000
+  noise_scale: 0.96
+  inference_samples: 8
+  correction_strength: 0.8
+  iterations: 6000
+  learning_rate: 0.0001
+  betas: [0.9, 0.99]
+  milestones:
+  - 2000
+  - 4000
+  gamma: 0.5
+  ema_decay: 0.999
+  ema_warmup_offset: 9
+  amp: true
+  grad_clip: 1.0
+  log_interval: 100
+  save_interval: 10000
+  native_warmup: true
+  native_pair_interval: 4
+  native_risk_interval: 2
+  risk_epsilon: 0.25
+  native_teacher_step: auto
+  auto_schedule:
+    fit_threshold: 0.10
+    strong_iterations: 10000
+    weak_iterations: 12000
+    milestone_ratios: [0.80, 0.95]
+    minimum_warmup: 1000
+    warmup_divisor: 10
+    weak_warmup_divisor: 2
+    minimum_save_interval: 1000
+    save_divisor: 10
+train3d:
+  axial_noise_model: calibrated_ar1
+  iterations: 1000
+  learning_rate: 5.0e-05
+  betas: [0.9, 0.99]
+  milestones:
+  - 1600
+  - 1900
+  gamma: 0.5
+  ema_decay: 0.999
+  ema_warmup_offset: 9
+  z_gradient_weight: 0.25
+  gradient_window: 3
+  auto_milestone_ratios: [0.80, 0.95]
+  amp: true
+  grad_clip: 1.0
+  log_interval: 100
+  save_interval: 2000
